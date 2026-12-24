@@ -1,0 +1,164 @@
+<resources>
+    <string name="app_name">SnapClean</string>
+    <string name="share_receiver_label">Удалить позже (SnapClean)</string>
+
+    <!-- Tabs -->
+    <string name="tab_new">Новые</string>
+    <string name="tab_scheduled">На удаление</string>
+    <string name="tab_kept">Оставлены</string>
+
+    <!-- Top bar & navigation -->
+    <string name="action_settings">Настройки</string>
+    <string name="action_refresh">Обновить</string>
+    <string name="action_back">Назад</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_select_all">Выбрать все</string>
+    <string name="action_clear_selection">Снять выбор</string>
+
+    <!-- Quick actions -->
+    <string name="timer_1h">1 ч</string>
+    <string name="timer_1d">1 д</string>
+    <string name="timer_3d">3 д</string>
+    <string name="timer_7d">7 д</string>
+    <string name="action_keep">Оставить</string>
+    <string name="action_unkeep_to_new">Сбросить</string>
+    <string name="action_share_and_schedule">Поделиться и удалить позже</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_delete_now">Удалить сейчас</string>
+
+    <!-- Cleanup banner & dialogs -->
+    <string name="cleanup_expired_button">Удалить просроченные (%1$d шт. · %2$s)</string>
+    <string name="cleanup_confirm_title">Удалить просроченные скриншоты?</string>
+    <plurals name="cleanup_confirm_body">
+        <item quantity="one">Будет удалён %1$d скриншот (%2$s). На Android 10 приложение удалит файл из MediaStore безвозвратно.</item>
+        <item quantity="few">Будет удалено %1$d скриншота (%2$s). На Android 10 приложение удалит файлы из MediaStore безвозвратно.</item>
+        <item quantity="many">Будет удалено %1$d скриншотов (%2$s). На Android 10 приложение удалит файлы из MediaStore безвозвратно.</item>
+        <item quantity="other">Будет удалено %1$d скриншота (%2$s). На Android 10 приложение удалит файлы из MediaStore безвозвратно.</item>
+    </plurals>
+    <string name="cleanup_confirm_action">Удалить</string>
+    <string name="cleanup_cancel_action">Отмена</string>
+    <string name="cleanup_success_toast">Удалено %1$d · освобождено %2$s</string>
+    <string name="cleanup_cancelled_toast">Удаление отменено</string>
+
+    <!-- Status badges & units -->
+    <string name="badge_expired">Просрочен</string>
+    <string name="badge_remaining_days">Через %1$d д</string>
+    <string name="badge_remaining_hours">Через %1$d ч</string>
+    <string name="badge_remaining_minutes">Через %1$d мин</string>
+    <string name="badge_remaining_soon">Менее минуты</string>
+    <string name="selected_count">Выбрано: %1$d</string>
+
+    <string name="unit_bytes">Б</string>
+    <string name="unit_kb">КБ</string>
+    <string name="unit_mb">МБ</string>
+    <string name="unit_gb">ГБ</string>
+    <string name="date_today_time">Сегодня, %1$s</string>
+    <string name="date_yesterday_time">Вчера, %1$s</string>
+
+    <plurals name="screenshots_count">
+        <item quantity="one">%1$d скриншот</item>
+        <item quantity="few">%1$d скриншота</item>
+        <item quantity="many">%1$d скриншотов</item>
+        <item quantity="other">%1$d скриншота</item>
+    </plurals>
+
+    <!-- Empty & Permission states -->
+    <string name="permission_title">Доступ к скриншотам</string>
+    <string name="permission_subtitle">SnapClean работает 100% офлайн и сканирует только папки скриншотов (Pictures/Screenshots и DCIM/Screenshots).</string>
+    <string name="permission_grant_button">Разрешить доступ</string>
+    <string name="permission_open_settings">Открыть настройки приложения</string>
+
+    <string name="empty_new_title">Новых скриншотов нет</string>
+    <string name="empty_new_subtitle">Все свежие скриншоты уже разобраны. Новые снимки экрана появятся здесь автоматически.</string>
+    <string name="empty_scheduled_title">Очередь удаления пуста</string>
+    <string name="empty_scheduled_subtitle">Отмечайте временные скриншоты на вкладке «Новые» или через системное меню «Поделиться».</string>
+    <string name="empty_kept_title">Нет сохранённых скриншотов</string>
+    <string name="empty_kept_subtitle">Нажмите «Оставить» на важном скриншоте, чтобы защитить его от случайной очистки.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_freed_label">Освобождено</string>
+    <string name="settings_freed_subtitle">Суммарный объём удалённых временных скриншотов</string>
+    <string name="settings_default_timer_title">Таймер по умолчанию</string>
+    <string name="settings_default_timer_subtitle">Используется при быстром назначении через «Поделиться»</string>
+    <string name="settings_reminders_title">Ежедневные напоминания</string>
+    <string name="settings_reminders_subtitle">Одно уведомление в день, если накопились просроченные скриншоты</string>
+    <string name="settings_theme_title">Оформление</string>
+    <string name="theme_system">Системное</string>
+    <string name="theme_light">Светлое</string>
+    <string name="theme_dark">Тёмное</string>
+    <string name="settings_language_title">Язык</string>
+    <string name="settings_language_subtitle">Язык интерфейса и уведомлений приложения</string>
+    <string name="language_system">Системный</string>
+    <string name="language_ru">Русский</string>
+    <string name="language_en">English</string>
+
+    <!-- About -->
+    <string name="settings_about_title">О приложении</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_description">Офлайн-менеджер скриншотов с таймером автоудаления и безопасной пакетной очисткой. Без рекламы, трекеров и доступа в интернет.</string>
+    <string name="about_privacy_policy">Политика конфиденциальности</string>
+    <string name="about_license">vitalab-dev · MIT License</string>
+    <string name="about_open_link_error">Не найден браузер для открытия ссылки</string>
+
+    <!-- Share receiver -->
+    <string name="share_sheet_title">Временный скриншот</string>
+    <string name="share_sheet_subtitle">Выберите срок хранения — после истечения SnapClean предложит безопасно удалить файл.</string>
+    <string name="share_sheet_primary_cta">Удалить через %1$s</string>
+    <string name="share_sheet_open_app">Открыть SnapClean</string>
+    <string name="share_sheet_marked_toast">Запланировано удаление через %1$s</string>
+    <string name="share_sheet_kept_toast">Скриншот оставлен навсегда</string>
+    <string name="share_sheet_error_not_found">Не удалось найти изображение в медиатеке</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Напоминания об очистке</string>
+    <string name="notification_channel_desc">Уведомления о просроченных скриншотах для безопасного удаления</string>
+    <string name="notification_expired_title">Пора очистить скриншоты</string>
+    <plurals name="notification_expired_body">
+        <item quantity="one">Просрочен %1$d скриншот · %2$s</item>
+        <item quantity="few">Просрочено %1$d скриншота · %2$s</item>
+        <item quantity="many">Просрочено %1$d скриншотов · %2$s</item>
+        <item quantity="other">Просрочено %1$d скриншота · %2$s</item>
+    </plurals>
+
+    <!-- Preview -->
+    <string name="preview_screenshot_desc">Предпросмотр скриншота</string>
+    <string name="thumbnail_desc">Миниатюра скриншота %1$s</string>
+    <string name="empty_art_desc">Иллюстрация чистой галереи</string>
+
+    <!-- Instant post-screenshot triage -->
+    <string name="monitor_channel_name">Отслеживание скриншотов</string>
+    <string name="monitor_channel_desc">Фоновое отслеживание новых скриншотов через MediaStore</string>
+    <string name="monitor_notification_title">Отслеживание скриншотов</string>
+    <string name="monitor_notification_body">SnapClean ждёт новые снимки экрана</string>
+
+    <string name="triage_channel_name">Мгновенная разборка скриншотов</string>
+    <string name="triage_channel_desc">Быстрый выбор таймера удаления сразу после создания скриншота</string>
+    <string name="triage_prompt_title">Когда удалить скриншот?</string>
+    <string name="triage_collapse_desc">Свернуть карточку</string>
+
+    <string name="settings_instant_triage_title">Мгновенная карточка после скриншота</string>
+    <string name="settings_instant_triage_subtitle">Отслеживать новые скриншоты и сразу предлагать таймер удаления</string>
+    <string name="settings_overlay_title">Показывать поверх других окон</string>
+    <string name="settings_overlay_status_granted">Разрешено — показывается компактная карточка поверх приложений</string>
+    <string name="settings_overlay_status_disabled">Выключено — используется удобное уведомление</string>
+    <string name="settings_overlay_status_missing">Нет разрешения — нажмите, чтобы открыть настройки наложения</string>
+    <string name="settings_triage_needs_media">Сначала разрешите доступ к скриншотам на главном экране</string>
+
+    <!-- Accent colors -->
+    <string name="settings_accent_color_title">Цвет акцента</string>
+    <string name="accent_teal">Бирюзовый</string>
+    <string name="accent_blue">Синий</string>
+    <string name="accent_indigo">Индиго</string>
+    <string name="accent_purple">Фиолетовый</string>
+    <string name="accent_emerald">Изумрудный</string>
+    <string name="accent_coral">Коралловый</string>
+
+    <!-- Popup delay -->
+    <string name="settings_popup_delay_title">Задержка показа карточки</string>
+    <string name="settings_popup_delay_caption">Небольшая пауза помогает дождаться сохранения скриншота системой (зависит от устройства).</string>
+    <string name="delay_instant">Сразу</string>
+    <string name="delay_1s">1 с</string>
+    <string name="delay_2s">2 с</string>
+    <string name="delay_5s">5 с</string>
+</resources>

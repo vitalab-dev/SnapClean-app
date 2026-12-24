@@ -1,0 +1,158 @@
+<resources>
+    <string name="app_name">SnapClean</string>
+    <string name="share_receiver_label">Delete later (SnapClean)</string>
+
+    <!-- Tabs -->
+    <string name="tab_new">New</string>
+    <string name="tab_scheduled">Scheduled</string>
+    <string name="tab_kept">Kept</string>
+
+    <!-- Top bar & navigation -->
+    <string name="action_settings">Settings</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_clear_selection">Clear</string>
+
+    <!-- Quick actions -->
+    <string name="timer_1h">1 h</string>
+    <string name="timer_1d">1 d</string>
+    <string name="timer_3d">3 d</string>
+    <string name="timer_7d">7 d</string>
+    <string name="action_keep">Keep</string>
+    <string name="action_unkeep_to_new">Reset</string>
+    <string name="action_share_and_schedule">Share &amp; delete later</string>
+    <string name="action_share">Share</string>
+    <string name="action_delete_now">Delete now</string>
+
+    <!-- Cleanup banner & dialogs -->
+    <string name="cleanup_expired_button">Delete expired (%1$d · %2$s)</string>
+    <string name="cleanup_confirm_title">Delete expired screenshots?</string>
+    <plurals name="cleanup_confirm_body">
+        <item quantity="one">%1$d screenshot (%2$s) will be deleted. On Android 10, the file will be permanently removed from MediaStore.</item>
+        <item quantity="other">%1$d screenshots (%2$s) will be deleted. On Android 10, the files will be permanently removed from MediaStore.</item>
+    </plurals>
+    <string name="cleanup_confirm_action">Delete</string>
+    <string name="cleanup_cancel_action">Cancel</string>
+    <string name="cleanup_success_toast">Deleted %1$d · freed %2$s</string>
+    <string name="cleanup_cancelled_toast">Deletion cancelled</string>
+
+    <!-- Status badges & units -->
+    <string name="badge_expired">Expired</string>
+    <string name="badge_remaining_days">In %1$d d</string>
+    <string name="badge_remaining_hours">In %1$d h</string>
+    <string name="badge_remaining_minutes">In %1$d min</string>
+    <string name="badge_remaining_soon">Under 1 min</string>
+    <string name="selected_count">Selected: %1$d</string>
+
+    <string name="unit_bytes">B</string>
+    <string name="unit_kb">KB</string>
+    <string name="unit_mb">MB</string>
+    <string name="unit_gb">GB</string>
+    <string name="date_today_time">Today, %1$s</string>
+    <string name="date_yesterday_time">Yesterday, %1$s</string>
+
+    <plurals name="screenshots_count">
+        <item quantity="one">%1$d screenshot</item>
+        <item quantity="other">%1$d screenshots</item>
+    </plurals>
+
+    <!-- Empty & Permission states -->
+    <string name="permission_title">Screenshot access</string>
+    <string name="permission_subtitle">SnapClean works 100% offline and only scans screenshot folders (Pictures/Screenshots and DCIM/Screenshots).</string>
+    <string name="permission_grant_button">Allow access</string>
+    <string name="permission_open_settings">Open app settings</string>
+
+    <string name="empty_new_title">No new screenshots</string>
+    <string name="empty_new_subtitle">All recent screenshots have been triaged. New screenshots will appear here automatically.</string>
+    <string name="empty_scheduled_title">Deletion queue is empty</string>
+    <string name="empty_scheduled_subtitle">Mark temporary screenshots in the New tab or from the system Share sheet.</string>
+    <string name="empty_kept_title">No kept screenshots</string>
+    <string name="empty_kept_subtitle">Tap Keep on any important screenshot to protect it from cleanup.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_freed_label">Space freed</string>
+    <string name="settings_freed_subtitle">Total storage recovered from temporary screenshots</string>
+    <string name="settings_default_timer_title">Default timer</string>
+    <string name="settings_default_timer_subtitle">Used for quick scheduling via Share</string>
+    <string name="settings_reminders_title">Daily reminders</string>
+    <string name="settings_reminders_subtitle">One daily notification when expired screenshots are ready to delete</string>
+    <string name="settings_theme_title">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_subtitle">App interface and notification language</string>
+    <string name="language_system">System</string>
+    <string name="language_ru">Русский</string>
+    <string name="language_en">English</string>
+
+    <!-- About -->
+    <string name="settings_about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Offline screenshot manager with expiration timers and safe batch cleanup. No ads, trackers, or internet access.</string>
+    <string name="about_privacy_policy">Privacy Policy</string>
+    <string name="about_license">vitalab-dev · MIT License</string>
+    <string name="about_open_link_error">No browser app found to open this link</string>
+
+    <!-- Share receiver -->
+    <string name="share_sheet_title">Temporary screenshot</string>
+    <string name="share_sheet_subtitle">Choose how long to keep it — SnapClean will prompt you to safely delete it once expired.</string>
+    <string name="share_sheet_primary_cta">Delete in %1$s</string>
+    <string name="share_sheet_open_app">Open SnapClean</string>
+    <string name="share_sheet_marked_toast">Scheduled for deletion in %1$s</string>
+    <string name="share_sheet_kept_toast">Screenshot kept permanently</string>
+    <string name="share_sheet_error_not_found">Could not find image in media library</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Cleanup reminders</string>
+    <string name="notification_channel_desc">Notifications when scheduled screenshots are ready for safe deletion</string>
+    <string name="notification_expired_title">Time to clean up screenshots</string>
+    <plurals name="notification_expired_body">
+        <item quantity="one">%1$d expired screenshot · %2$s</item>
+        <item quantity="other">%1$d expired screenshots · %2$s</item>
+    </plurals>
+
+    <!-- Preview -->
+    <string name="preview_screenshot_desc">Screenshot preview</string>
+    <string name="thumbnail_desc">Screenshot thumbnail %1$s</string>
+    <string name="empty_art_desc">Clean gallery illustration</string>
+
+    <!-- Instant post-screenshot triage -->
+    <string name="monitor_channel_name">Monitoring screenshots</string>
+    <string name="monitor_channel_desc">Background detection of newly saved screenshots via MediaStore</string>
+    <string name="monitor_notification_title">Monitoring screenshots</string>
+    <string name="monitor_notification_body">SnapClean is waiting for new screenshots</string>
+
+    <string name="triage_channel_name">Instant screenshot triage</string>
+    <string name="triage_channel_desc">Quick auto-delete timer prompt right after taking a screenshot</string>
+    <string name="triage_prompt_title">When should this screenshot be deleted?</string>
+    <string name="triage_collapse_desc">Collapse card</string>
+
+    <string name="settings_instant_triage_title">Instant card after screenshot</string>
+    <string name="settings_instant_triage_subtitle">Detect new screenshots and immediately offer a delete timer</string>
+    <string name="settings_overlay_title">Show over other apps</string>
+    <string name="settings_overlay_status_granted">Allowed — shows a compact floating card over apps</string>
+    <string name="settings_overlay_status_disabled">Off — uses a heads-up notification instead</string>
+    <string name="settings_overlay_status_missing">Permission needed — tap to open overlay settings</string>
+    <string name="settings_triage_needs_media">Allow screenshot access on the home screen first</string>
+
+    <!-- Accent colors -->
+    <string name="settings_accent_color_title">Accent color</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_indigo">Indigo</string>
+    <string name="accent_purple">Purple</string>
+    <string name="accent_emerald">Emerald</string>
+    <string name="accent_coral">Coral</string>
+
+    <!-- Popup delay -->
+    <string name="settings_popup_delay_title">Popup delay</string>
+    <string name="settings_popup_delay_caption">A short delay helps wait for the system to finish saving the screenshot (depends on device).</string>
+    <string name="delay_instant">Instant</string>
+    <string name="delay_1s">1 s</string>
+    <string name="delay_2s">2 s</string>
+    <string name="delay_5s">5 s</string>
+</resources>
