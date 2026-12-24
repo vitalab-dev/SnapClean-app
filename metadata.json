@@ -1,6 +1,0 @@
-{
-  "name": "SnapClean",
-  "description": "Офлайн-органайзер временных скриншотов с таймерами автоудаления и безопасной очисткой через MediaStore.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
