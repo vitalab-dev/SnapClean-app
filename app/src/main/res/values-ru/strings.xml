@@ -161,4 +161,19 @@
     <string name="delay_1s">1 с</string>
     <string name="delay_2s">2 с</string>
     <string name="delay_5s">5 с</string>
+
+    <plurals name="settings_freed_count_subtitle">
+        <item quantity="one">%2$s · %1$d скриншот</item>
+        <item quantity="few">%2$s · %1$d скриншота</item>
+        <item quantity="many">%2$s · %1$d скриншотов</item>
+        <item quantity="other">%2$s · %1$d скриншота</item>
+    </plurals>
+    <string name="sort_menu_title">Сортировка</string>
+    <string name="sort_newest">Сначала новые</string>
+    <string name="sort_oldest">Сначала старые</string>
+    <string name="sort_largest">Сначала крупные</string>
+    <string name="shortcut_clean_expired">Очистить просроченные</string>
+    <string name="snackbar_status_changed">Скриншот обновлен</string>
+    <string name="snackbar_batch_updated">Обновлено скриншотов: %1$d</string>
+    <string name="snackbar_undo">Отменить</string>
 </resources>

@@ -249,6 +249,55 @@ class ScreenshotRepository(
         }
     }
 
+    suspend fun scheduleScreenshotsWithUndo(items: List<ScreenshotItem>, timerOption: TimerOption): Map<Long, ScreenshotRuleEntity?> {
+        if (items.isEmpty()) return emptyMap()
+        val previousStates = items.associate { item ->
+            item.mediaStoreId to ruleDao.getRuleById(item.mediaStoreId)
+        }
+        scheduleScreenshots(items, timerOption)
+        return previousStates
+    }
+
+    suspend fun keepScreenshotsWithUndo(items: List<ScreenshotItem>): Map<Long, ScreenshotRuleEntity?> {
+        if (items.isEmpty()) return emptyMap()
+        val previousStates = items.associate { item ->
+            item.mediaStoreId to ruleDao.getRuleById(item.mediaStoreId)
+        }
+        keepScreenshots(items)
+        return previousStates
+    }
+
+    suspend fun resetToNewWithUndo(items: List<ScreenshotItem>): Map<Long, ScreenshotRuleEntity?> {
+        if (items.isEmpty()) return emptyMap()
+        val previousStates = items.associate { item ->
+            item.mediaStoreId to ruleDao.getRuleById(item.mediaStoreId)
+        }
+        resetToNew(items)
+        return previousStates
+    }
+
+    suspend fun restoreRuleStates(states: Map<Long, ScreenshotRuleEntity?>) {
+        if (states.isEmpty()) return
+        val toUpsert = mutableListOf<ScreenshotRuleEntity>()
+        val toDelete = mutableListOf<Long>()
+        states.forEach { (id, entity) ->
+            if (entity == null) {
+                toDelete.add(id)
+            } else {
+                toUpsert.add(entity)
+            }
+        }
+        if (toUpsert.isNotEmpty()) {
+            ruleDao.upsertRules(toUpsert)
+        }
+        if (toDelete.isNotEmpty()) {
+            toDelete.chunked(500).forEach { chunk ->
+                ruleDao.deleteRulesByIds(chunk)
+            }
+        }
+        refreshScreenshots()
+    }
+
     suspend fun resolveSharedImage(uri: Uri): MediaStoreScreenshot? =
         scanner.resolveSharedImage(uri)
 
@@ -262,7 +311,7 @@ class ScreenshotRepository(
         deletedIds.chunked(500).forEach { chunk ->
             ruleDao.deleteRulesByIds(chunk)
         }
-        preferencesRepository.addBytesFreed(totalFreed)
+        preferencesRepository.addBytesFreedAndCount(totalFreed, deletedItems.size)
         refreshScreenshots()
     }
 

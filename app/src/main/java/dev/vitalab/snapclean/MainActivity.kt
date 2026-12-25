@@ -145,6 +145,17 @@ class MainActivity : ComponentActivity() {
                             )
                             context.startActivity(chooser)
                         }
+                        is MainUiEvent.ShowUndoSnackbar -> {
+                            snackbarHostState.currentSnackbarData?.dismiss()
+                            val result = snackbarHostState.showSnackbar(
+                                message = event.message,
+                                actionLabel = context.getString(R.string.snackbar_undo),
+                                duration = androidx.compose.material3.SnackbarDuration.Short
+                            )
+                            if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) {
+                                viewModel.restoreUndoStates(event.undoStates)
+                            }
+                        }
                     }
                 }
             }
@@ -198,7 +209,8 @@ class MainActivity : ComponentActivity() {
                             onCleanupExpired = viewModel::requestCleanupExpired,
                             onDeleteSingle = viewModel::requestDeleteSingle,
                             onConfirmAndroid10Delete = viewModel::confirmAndroid10Delete,
-                            onDismissAndroid10Delete = viewModel::dismissAndroid10DeleteDialog
+                            onDismissAndroid10Delete = viewModel::dismissAndroid10DeleteDialog,
+                            onSelectSortMode = viewModel::setSortMode
                         )
                     }
 

@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import dev.vitalab.snapclean.SnapCleanApp
 import dev.vitalab.snapclean.data.local.AppLanguage
+import dev.vitalab.snapclean.data.local.ScreenshotRuleEntity
 import dev.vitalab.snapclean.data.local.ScreenshotStatus
 import dev.vitalab.snapclean.data.local.ThemeMode
 import dev.vitalab.snapclean.data.local.TimerOption
@@ -43,6 +44,7 @@ sealed interface MainUiEvent {
     data class ShowDeletedMessage(val count: Int, val freedBytes: Long) : MainUiEvent
     data object ShowDeleteCancelled : MainUiEvent
     data class LaunchSystemShare(val item: ScreenshotItem) : MainUiEvent
+    data class ShowUndoSnackbar(val message: String, val undoStates: Map<Long, ScreenshotRuleEntity?>) : MainUiEvent
 }
 
 data class PendingDeleteSession(
@@ -118,15 +120,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         @Suppress("UNCHECKED_CAST")
         val dialogItems = values[8] as List<ScreenshotItem>
 
-        val newList = allItems.filter { it.status == ScreenshotStatus.NEW }
-        val scheduledList = allItems
-            .filter { it.status == ScreenshotStatus.SCHEDULED }
-            .sortedWith(
-                compareByDescending<ScreenshotItem> { it.isExpired(nowMillis) }
-                    .thenBy { it.deleteAtTimestamp ?: Long.MAX_VALUE }
-            )
-        val keptList = allItems.filter { it.status == ScreenshotStatus.KEPT }
-        val expiredList = scheduledList.filter { it.isExpired(nowMillis) }
+        val comparator = when (prefs.sortMode) {
+            dev.vitalab.snapclean.data.local.ScreenshotSortMode.NEWEST -> compareByDescending<ScreenshotItem> { it.capturedAtMillis }
+            dev.vitalab.snapclean.data.local.ScreenshotSortMode.OLDEST -> compareBy { it.capturedAtMillis }
+            dev.vitalab.snapclean.data.local.ScreenshotSortMode.LARGEST -> compareByDescending { it.sizeBytes }
+        }
+        val newList = allItems.filter { it.status == ScreenshotStatus.NEW }.sortedWith(comparator)
+        val scheduledRaw = allItems.filter { it.status == ScreenshotStatus.SCHEDULED }
+        val expiredGroup = scheduledRaw.filter { it.isExpired(nowMillis) }.sortedWith(comparator)
+        val activeGroup = scheduledRaw.filter { !it.isExpired(nowMillis) }.sortedWith(comparator)
+        val scheduledList = expiredGroup + activeGroup
+        val keptList = allItems.filter { it.status == ScreenshotStatus.KEPT }.sortedWith(comparator)
+        val expiredList = expiredGroup
 
         val visibleIds = when (tab) {
             ScreenshotTab.NEW -> newList
@@ -221,19 +226,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun scheduleItem(item: ScreenshotItem, timerOption: TimerOption) {
         viewModelScope.launch {
             nowMillisFlow.value = System.currentTimeMillis()
-            repository.scheduleScreenshots(listOf(item), timerOption)
+            val undoStates = repository.scheduleScreenshotsWithUndo(listOf(item), timerOption)
+            _events.emit(MainUiEvent.ShowUndoSnackbar(getApplication<SnapCleanApp>().getString(dev.vitalab.snapclean.R.string.snackbar_status_changed), undoStates))
         }
     }
 
     fun keepItem(item: ScreenshotItem) {
         viewModelScope.launch {
-            repository.keepScreenshots(listOf(item))
+            val undoStates = repository.keepScreenshotsWithUndo(listOf(item))
+            _events.emit(MainUiEvent.ShowUndoSnackbar(getApplication<SnapCleanApp>().getString(dev.vitalab.snapclean.R.string.snackbar_status_changed), undoStates))
         }
     }
 
     fun resetItemToNew(item: ScreenshotItem) {
         viewModelScope.launch {
-            repository.resetToNew(listOf(item))
+            val undoStates = repository.resetToNewWithUndo(listOf(item))
+            _events.emit(MainUiEvent.ShowUndoSnackbar(getApplication<SnapCleanApp>().getString(dev.vitalab.snapclean.R.string.snackbar_status_changed), undoStates))
         }
     }
 
@@ -242,8 +250,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (selected.isEmpty()) return
         viewModelScope.launch {
             nowMillisFlow.value = System.currentTimeMillis()
-            repository.scheduleScreenshots(selected, timerOption)
+            val undoStates = repository.scheduleScreenshotsWithUndo(selected, timerOption)
             selectedIdsFlow.value = emptySet()
+            _events.emit(MainUiEvent.ShowUndoSnackbar(getApplication<SnapCleanApp>().getString(dev.vitalab.snapclean.R.string.snackbar_batch_updated, selected.size), undoStates))
         }
     }
 
@@ -251,8 +260,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val selected = uiState.value.activeItems.filter { it.mediaStoreId in uiState.value.selectedIds }
         if (selected.isEmpty()) return
         viewModelScope.launch {
-            repository.keepScreenshots(selected)
+            val undoStates = repository.keepScreenshotsWithUndo(selected)
             selectedIdsFlow.value = emptySet()
+            _events.emit(MainUiEvent.ShowUndoSnackbar(getApplication<SnapCleanApp>().getString(dev.vitalab.snapclean.R.string.snackbar_batch_updated, selected.size), undoStates))
         }
     }
 
@@ -260,8 +270,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val selected = uiState.value.activeItems.filter { it.mediaStoreId in uiState.value.selectedIds }
         if (selected.isEmpty()) return
         viewModelScope.launch {
-            repository.resetToNew(selected)
+            val undoStates = repository.resetToNewWithUndo(selected)
             selectedIdsFlow.value = emptySet()
+            _events.emit(MainUiEvent.ShowUndoSnackbar(getApplication<SnapCleanApp>().getString(dev.vitalab.snapclean.R.string.snackbar_batch_updated, selected.size), undoStates))
+        }
+    }
+
+    fun restoreUndoStates(states: Map<Long, dev.vitalab.snapclean.data.local.ScreenshotRuleEntity?>) {
+        viewModelScope.launch {
+            repository.restoreRuleStates(states)
+        }
+    }
+
+    fun setSortMode(mode: dev.vitalab.snapclean.data.local.ScreenshotSortMode) {
+        viewModelScope.launch {
+            preferencesRepository.setSortMode(mode)
         }
     }
 

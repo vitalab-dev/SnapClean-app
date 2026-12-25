@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
@@ -39,6 +40,8 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -59,6 +62,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -108,7 +115,8 @@ fun MainScreen(
     onCleanupExpired: () -> Unit,
     onDeleteSingle: (ScreenshotItem) -> Unit,
     onConfirmAndroid10Delete: () -> Unit,
-    onDismissAndroid10Delete: () -> Unit
+    onDismissAndroid10Delete: () -> Unit,
+    onSelectSortMode: (dev.vitalab.snapclean.data.local.ScreenshotSortMode) -> Unit
 ) {
     val context = LocalContext.current
     val isSelectionMode = state.selectedIds.isNotEmpty()
@@ -197,6 +205,42 @@ fun MainScreen(
                                         imageVector = Icons.Filled.Refresh,
                                         contentDescription = stringResource(R.string.action_refresh)
                                     )
+                                }
+                            }
+                            var showSortMenu by remember { mutableStateOf(false) }
+                            Box {
+                                IconButton(
+                                    onClick = { showSortMenu = true },
+                                    modifier = Modifier.testTag("sort_menu_button")
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_expand_more),
+                                        contentDescription = stringResource(R.string.sort_menu_title)
+                                    )
+                                }
+                                DropdownMenu(
+                                    expanded = showSortMenu,
+                                    onDismissRequest = { showSortMenu = false }
+                                ) {
+                                    dev.vitalab.snapclean.data.local.ScreenshotSortMode.entries.forEach { mode ->
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(mode.labelRes)) },
+                                            onClick = {
+                                                onSelectSortMode(mode)
+                                                showSortMenu = false
+                                            },
+                                            trailingIcon = {
+                                                if (state.preferences.sortMode == mode) {
+                                                    Icon(
+                                                        imageVector = Icons.Filled.Check,
+                                                        contentDescription = null,
+                                                        tint = MaterialTheme.colorScheme.primary
+                                                    )
+                                                }
+                                            },
+                                            modifier = Modifier.testTag("sort_option_${mode.name.lowercase()}")
+                                        )
+                                    }
                                 }
                             }
                             IconButton(

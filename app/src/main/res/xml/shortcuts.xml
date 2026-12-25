@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="clean_expired"
+        android:enabled="true"
+        android:icon="@drawable/ic_timer_delete"
+        android:shortcutShortLabel="@string/shortcut_clean_expired"
+        android:shortcutLongLabel="@string/shortcut_clean_expired">
+        <intent
+            android:action="dev.vitalab.snapclean.ACTION_CLEAN_EXPIRED"
+            android:targetPackage="dev.vitalab.snapclean"
+            android:targetClass="dev.vitalab.snapclean.MainActivity" />
+        <categories android:name="android.intent.category.SHORTCUT" />
+    </shortcut>
+</shortcuts>

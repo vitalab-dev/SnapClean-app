@@ -155,4 +155,17 @@
     <string name="delay_1s">1 s</string>
     <string name="delay_2s">2 s</string>
     <string name="delay_5s">5 s</string>
+
+    <plurals name="settings_freed_count_subtitle">
+        <item quantity="one">%2$s · %1$d screenshot</item>
+        <item quantity="other">%2$s · %1$d screenshots</item>
+    </plurals>
+    <string name="sort_menu_title">Sort by</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_largest">Largest first</string>
+    <string name="shortcut_clean_expired">Clean expired</string>
+    <string name="snackbar_status_changed">Screenshot updated</string>
+    <string name="snackbar_batch_updated">Updated %1$d screenshots</string>
+    <string name="snackbar_undo">Undo</string>
 </resources>

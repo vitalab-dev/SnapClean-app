@@ -44,3 +44,12 @@ enum class AppLanguage(
     EN(R.string.language_en, "en")
 }
 
+enum class ScreenshotSortMode(
+    @StringRes val labelRes: Int
+) {
+    NEWEST(R.string.sort_newest),
+    OLDEST(R.string.sort_oldest),
+    LARGEST(R.string.sort_largest)
+}
+
+

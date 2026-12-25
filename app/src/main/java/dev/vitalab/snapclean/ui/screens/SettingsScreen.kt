@@ -167,10 +167,23 @@ fun SettingsScreen(
 
                         Spacer(modifier = Modifier.height(6.dp))
 
+                        val deletedCount = preferences.totalScreenshotsDeleted
+                        val freedSubtitle = if (deletedCount > 0L) {
+                            androidx.compose.ui.res.pluralStringResource(
+                                R.plurals.settings_freed_count_subtitle,
+                                deletedCount.toInt(),
+                                deletedCount.toInt(),
+                                Formatters.formatBytes(context, preferences.totalBytesFreed)
+                            )
+                        } else {
+                            stringResource(R.string.settings_freed_subtitle)
+                        }
+
                         Text(
-                            text = stringResource(R.string.settings_freed_subtitle),
+                            text = freedSubtitle,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                            modifier = Modifier.testTag("total_freed_subtitle")
                         )
                     }
                 }
